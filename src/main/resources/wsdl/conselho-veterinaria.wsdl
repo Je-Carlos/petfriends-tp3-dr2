@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="https://petfriends.infnet.br/conselho/v1"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             targetNamespace="https://petfriends.infnet.br/conselho/v1">
+    <types>
+        <xsd:schema targetNamespace="https://petfriends.infnet.br/conselho/v1">
+            <xsd:element name="ValidarCrmvRequest">
+                <xsd:complexType><xsd:sequence>
+                    <xsd:element name="numero" type="xsd:string"/>
+                    <xsd:element name="uf" type="xsd:string"/>
+                </xsd:sequence></xsd:complexType>
+            </xsd:element>
+            <xsd:element name="ValidarCrmvResponse">
+                <xsd:complexType><xsd:sequence>
+                    <xsd:element name="status" type="xsd:string"/>
+                    <xsd:element name="mensagem" type="xsd:string"/>
+                </xsd:sequence></xsd:complexType>
+            </xsd:element>
+        </xsd:schema>
+    </types>
+    <message name="ValidarCrmvInput"><part name="parameters" element="tns:ValidarCrmvRequest"/></message>
+    <message name="ValidarCrmvOutput"><part name="parameters" element="tns:ValidarCrmvResponse"/></message>
+    <portType name="ConselhoVeterinariaPortType">
+        <operation name="ValidarCrmv"><input message="tns:ValidarCrmvInput"/><output message="tns:ValidarCrmvOutput"/></operation>
+    </portType>
+    <binding name="ConselhoVeterinariaBinding" type="tns:ConselhoVeterinariaPortType">
+        <soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="document"/>
+        <operation name="ValidarCrmv"><soap:operation soapAction="ValidarCrmv"/>
+            <input><soap:body use="literal"/></input><output><soap:body use="literal"/></output>
+        </operation>
+    </binding>
+    <service name="ConselhoVeterinariaService">
+        <port name="ConselhoVeterinariaPort" binding="tns:ConselhoVeterinariaBinding">
+            <soap:address location="http://localhost:8082/ws"/>
+        </port>
+    </service>
+</definitions>

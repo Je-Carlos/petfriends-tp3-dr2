@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package petfriends.veterinarios.v1;
+
+option java_multiple_files = true;
+option java_package = "com.br.infnet.petfriendstp3dr2.veterinarios.grpc.v1";
+
+service VeterinarioConsultaService {
+  rpc ObterVeterinario(ObterVeterinarioRequest) returns (VeterinarioResponse);
+  rpc ListarVeterinariosDisponiveis(ListarVeterinariosDisponiveisRequest) returns (ListarVeterinariosDisponiveisResponse);
+  rpc ValidarAptidaoParaConsulta(ValidarAptidaoRequest) returns (ValidarAptidaoResponse);
+}
+
+message ObterVeterinarioRequest {
+  string veterinario_id = 1;
+}
+
+message ListarVeterinariosDisponiveisRequest {
+  string loja_id = 1;
+  string especialidade = 2;
+  string data_inicio = 3;
+  string data_fim = 4;
+}
+
+message ValidarAptidaoRequest {
+  string veterinario_id = 1;
+  string data_hora_consulta = 2;
+}
+
+message VeterinarioResponse {
+  string veterinario_id = 1;
+  string nome = 2;
+  string crmv = 3;
+  string uf_crmv = 4;
+  repeated string especialidades = 5;
+  string status_validacao = 6;
+}
+
+message ListarVeterinariosDisponiveisResponse {
+  repeated VeterinarioResponse veterinarios = 1;
+}
+
+message ValidarAptidaoResponse {
+  bool apto = 1;
+  string motivo = 2;
+}
